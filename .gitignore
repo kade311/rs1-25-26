@@ -1,0 +1,28 @@
+# --- .NET (Visual Studio) ---
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+
+# --- Angular (Node/Frontend) ---
+node_modules/
+dist/
+.angular/
+tmp/
+out-of-memory.log
+npm-debug.log*
+
+# --- Environment/Secret Files ---
+.env
+appsettings.Development.json
+*.pfx
+*.certificate
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db

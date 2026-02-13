@@ -1,0 +1,82 @@
+<h2>Semester management</h2>
+
+<button color="primary" mat-raised-button [routerLink]="['new']">New semester</button>
+
+<div class="search-container">
+  <mat-form-field appearance="outline">
+    <mat-label>Search</mat-label>
+    <input (keyup)="onSearch($event)" matInput placeholder="Search students">
+  </mat-form-field>
+</div>
+
+<div class="status-div">
+    <select [(ngModel)]="currentFilter">
+        <option value="">All</option>
+        <option value="izbrisani">Deleted</option>
+        <option value="aktivni">Active</option>
+    </select>
+    <button (click)="loadSemesters()">Apply filter</button>
+</div>
+
+<div *ngIf="dataSource.data.length === 0" class="no-data">
+  <p>No semesters to display.</p>
+</div>
+
+<table [dataSource]="dataSource!" class="mat-elevation-z8" mat-table matSort>
+  <!-- First Name Column -->
+  <ng-container matColumnDef="studyYear">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>Godina studija</mat-header-cell>
+    <mat-cell *matCellDef="let s">{{ s.studyYear }}. godina</mat-cell>
+  </ng-container>
+
+  <!-- Last Name Column -->
+  <ng-container matColumnDef="academicYear">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>Akademska godina</mat-header-cell>
+    <mat-cell *matCellDef="let s">{{ s.academicYearDescription }}</mat-cell>
+  </ng-container>
+
+  <!-- Student Number Column -->
+  <ng-container matColumnDef="enrollmentDate">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>Datum upisa</mat-header-cell>
+    <mat-cell *matCellDef="let s">{{ s.enrollmentDate }}</mat-cell>
+  </ng-container>
+
+  <!-- Student Number Column -->
+  <ng-container matColumnDef="tuitionFee">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>Skolarina</mat-header-cell>
+    <mat-cell *matCellDef="let s">{{ s.tuitionFee }}</mat-cell>
+  </ng-container>
+
+  <!-- Student Number Column -->
+  <ng-container matColumnDef="status">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+    <mat-cell *matCellDef="let s">
+        <span [style.color]="s.isDeleted ? 'red' : 'green'">
+            {{ s.isDeleted ? 'Obrisan' : 'Aktivan' }}
+        </span>
+    </mat-cell>
+  </ng-container>
+
+  <!-- Actions Column -->
+  <ng-container matColumnDef="actions">
+    <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+    <mat-cell *matCellDef="let s">
+      <button *ngIf="!s.isDeleted" (click)="deleteSemester(s.semesterId)" color="warn" mat-button>
+        <mat-icon>delete</mat-icon>
+        Delete
+      </button>
+      <button *ngIf="s.isDeleted" (click)="restoreSemester(s.semesterId)" color="primary" mat-button>
+        <mat-icon>restore</mat-icon>
+        Restore
+      </button>
+
+    </mat-cell>
+  </ng-container>
+
+  <!-- Table Header and Rows -->
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+</table>
+
+<mat-paginator [length]="totalItems" [pageSizeOptions]="[5, 10, 20]" [pageSize]="pageSize" (page)="onPageChange($event)"
+               showFirstLastButtons></mat-paginator>
